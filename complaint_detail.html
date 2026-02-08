@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Report Details - CityFix</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b7cee",
+                        "primary-dark": "#1a6bd8",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "body": ["Public Sans", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col overflow-x-hidden">
+    <!-- Header -->
+    <header
+        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-3 sticky top-0 z-50">
+        <div class="flex items-center gap-8">
+            <a href="index.html" class="flex items-center gap-4 text-slate-900 dark:text-white group">
+                <div class="size-8 text-primary group-hover:scale-110 transition-transform">
+                    <svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M42.1739 20.1739L27.8261 5.82609C29.1366 7.13663 28.3989 10.1876 26.2002 13.7654C24.8538 15.9564 22.9595 18.3449 20.6522 20.6522C18.3449 22.9595 15.9564 24.8538 13.7654 26.2002C10.1876 28.3989 7.13663 29.1366 5.82609 27.8261L20.1739 42.1739C21.4845 43.4845 24.5355 42.7467 28.1133 40.548C30.3042 39.2016 32.6927 37.3073 35 35C37.3073 32.6927 39.2016 30.3042 40.548 28.1133C42.7467 24.5355 43.4845 21.4845 42.1739 20.1739Z"
+                            fill="currentColor"></path>
+                        <path clip-rule="evenodd"
+                            d="M7.24189 26.4066C7.31369 26.4411 7.64204 26.5637 8.52504 26.3738C9.59462 26.1438 11.0343 25.5311 12.7183 24.4963C14.7583 23.2426 17.0256 21.4503 19.238 19.238C21.4503 17.0256 23.2426 14.7583 24.4963 12.7183C25.5311 11.0343 26.1438 9.59463 26.3738 8.52504C26.5637 7.64204 26.4411 7.31369 26.4066 7.24189C26.345 7.21246 26.143 7.14535 25.6664 7.1918C24.9745 7.25925 23.9954 7.5498 22.7699 8.14278C20.3369 9.32007 17.3369 11.4915 14.4142 14.4142C11.4915 17.3369 9.32007 20.3369 8.14278 22.7699C7.5498 23.9954 7.25925 24.9745 7.1918 25.6664C7.14534 26.143 7.21246 26.345 7.24189 26.4066ZM29.9001 10.7285C29.4519 12.0322 28.7617 13.4172 27.9042 14.8126C26.465 17.1544 24.4686 19.6641 22.0664 22.0664C19.6641 24.4686 17.1544 26.465 14.8126 27.9042C13.4172 28.7617 12.0322 29.4519 10.7285 29.9001L21.5754 40.747C21.6001 40.7606 21.8995 40.931 22.8729 40.7217C23.9424 40.4916 25.3821 39.879 27.0661 38.8441C29.1062 37.5904 31.3734 35.7982 33.5858 33.5858C35.7982 31.3734 37.5904 29.1062 38.8441 27.0661C39.879 25.3821 40.4916 23.9425 40.7216 22.8729C40.931 21.8995 40.7606 21.6001 40.747 21.5754L29.9001 10.7285ZM29.2403 4.41187L43.5881 18.7597C44.9757 20.1473 44.9743 22.1235 44.6322 23.7139C44.2714 25.3919 43.4158 27.2666 42.252 29.1604C40.8128 31.5022 38.8165 34.012 36.4142 36.4142C34.012 38.8165 31.5022 40.8128 29.1604 42.252C27.2666 43.4158 25.3919 44.2714 23.7139 44.6322C22.1235 44.9743 20.1473 44.9757 18.7597 43.5881L4.41187 29.2403C3.29027 28.1187 3.08209 26.5973 3.21067 25.2783C3.34099 23.9415 3.8369 22.4852 4.54214 21.0277C5.96129 18.0948 8.43335 14.7382 11.5858 11.5858C14.7382 8.43335 18.0948 5.9613 21.0277 4.54214C22.4852 3.8369 23.9415 3.34099 25.2783 3.21067C26.5973 3.08209 28.1187 3.29028 29.2403 4.41187Z"
+                            fill="currentColor" fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">CityFix
+                </h2>
+            </a>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="dashboard.html" class="text-sm font-medium hover:text-primary transition-colors">Dashboard</a>
+            <button onclick="logoutUser()"
+                class="flex items-center justify-center rounded-lg border border-primary/20 px-5 py-2.5 text-sm font-bold text-primary hover:bg-primary/5 transition-colors dark:border-primary/50 dark:text-blue-400 dark:hover:bg-primary/10">
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <div class="flex-1 flex justify-center py-8 px-4 sm:px-6 lg:px-8">
+        <div class="w-full max-w-[960px] flex flex-col gap-6">
+            <!-- Breadcrumbs & Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
+                        <a class="hover:underline" href="dashboard.html">Complaints</a>
+                        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                        <span>Details</span>
+                    </div>
+                    <h1 class="text-3xl font-black leading-tight tracking-[-0.033em] flex items-center gap-3">
+                        Report <span id="complaint-id" class="text-slate-400 font-medium">#...</span>
+                    </h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="header-status-badge">
+                        <!-- Badge injected via JS -->
+                    </span>
+                    <span class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        <span id="complaint-date">Loading...</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mt-2">
+                <!-- Left Column: Media & Status -->
+                <div class="lg:col-span-12 flex flex-col gap-6">
+                    <!-- Status Stepper -->
+                    <section
+                        class="bg-white dark:bg-[#1A2634] rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-8">
+                        <h3 class="text-lg font-bold mb-8">Status Progress</h3>
+                        <div class="relative flex justify-between w-full max-w-3xl mx-auto">
+
+                            <!-- Progress Bar Background -->
+                            <div class="absolute top-[20px] left-0 w-full h-1 bg-slate-200 dark:bg-slate-700 -z-0">
+                            </div>
+
+                            <!-- Steps -->
+                            <!-- Sent -->
+                            <div class="relative z-10 flex flex-col items-center gap-2 group" id="step-sent">
+                                <div
+                                    class="size-10 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-400 dark:text-slate-500 transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]">send</span>
+                                </div>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Sent</p>
+                            </div>
+
+                            <!-- Seen -->
+                            <div class="relative z-10 flex flex-col items-center gap-2 group" id="step-seen">
+                                <div
+                                    class="size-10 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-400 dark:text-slate-500 transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                </div>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Seen</p>
+                            </div>
+
+                            <!-- In Progress -->
+                            <div class="relative z-10 flex flex-col items-center gap-2 group" id="step-in_progress">
+                                <div
+                                    class="size-10 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-400 dark:text-slate-500 transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]">engineering</span>
+                                </div>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">In Progress</p>
+                            </div>
+
+                            <!-- Solved -->
+                            <div class="relative z-10 flex flex-col items-center gap-2 group" id="step-solved">
+                                <div
+                                    class="size-10 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-400 dark:text-slate-500 transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                                </div>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Solved</p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- Content Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Image -->
+                        <section
+                            class="bg-white dark:bg-[#1A2634] rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 overflow-hidden">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">image</span>
+                                Evidence
+                            </h3>
+                            <div
+                                class="w-full h-80 rounded-lg bg-slate-100 dark:bg-slate-800 overflow-hidden relative group">
+                                <img id="complaint-image"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                    src="" alt="Complaint Evidence">
+                            </div>
+                        </section>
+
+                        <!-- Description & Details -->
+                        <section
+                            class="bg-white dark:bg-[#1A2634] rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 flex flex-col">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">description</span>
+                                Report Details
+                            </h3>
+                            <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-300">
+                                <p id="complaint-desc" class="text-lg leading-relaxed">
+                                    Loading description...
+                                </p>
+                            </div>
+
+                            <div class="mt-auto pt-6 border-t border-slate-100 dark:border-slate-700 mt-6">
+                                <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Location</h4>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 rounded-lg p-3 flex items-center gap-3 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                                    <span class="material-symbols-outlined text-primary">location_on</span>
+                                    <span id="location-coords" class="font-mono text-sm">...</span>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await fetchComplaintDetail();
+        });
+
+        async function fetchComplaintDetail() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+
+            if (!id) {
+                alert('No complaint ID specified');
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            const { data: complaint, error } = await supabaseClient
+                .from('complaints')
+                .select(`*, profiles:user_id(name)`)
+                .eq('id', id)
+                .single();
+
+            if (error) {
+                console.error('Error fetching detail:', error);
+                document.body.innerHTML = '<div class="p-8 text-center text-red-500">Error loading report.</div>';
+                return;
+            }
+
+            // Update UI Elements
+            document.getElementById('complaint-id').textContent = '#' + complaint.id;
+            document.getElementById('complaint-desc').textContent = complaint.description;
+            document.getElementById('complaint-date').textContent = new Date(complaint.created_at).toLocaleDateString();
+            document.getElementById('location-coords').textContent = `${complaint.latitude.toFixed(6)}, ${complaint.longitude.toFixed(6)}`;
+
+            // Image
+            if (complaint.image_path) {
+                const imageUrl = supabaseClient.storage.from('complaint-images').getPublicUrl(complaint.image_path).data.publicUrl;
+                document.getElementById('complaint-image').src = imageUrl;
+            } else {
+                document.getElementById('complaint-image').src = 'https://via.placeholder.com/600x400?text=No+Image';
+            }
+
+            // Status Logic
+            updateStepperUI(complaint.status);
+        }
+
+        function updateStepperUI(currentStatus) {
+            const steps = ['sent', 'seen', 'in_progress', 'solved'];
+            const currentIndex = steps.indexOf(currentStatus);
+
+            steps.forEach((step, index) => {
+                const stepEl = document.getElementById(`step-${step}`);
+                if (!stepEl) return;
+
+                const iconContainer = stepEl.querySelector('div');
+                const text = stepEl.querySelector('p');
+
+                // Reset
+                iconContainer.className = "size-10 rounded-full flex items-center justify-center transition-colors border-2";
+                text.className = "text-sm font-medium transition-colors";
+
+                if (index <= currentIndex) {
+                    // Active or Completed
+                    if (index === currentIndex) {
+                        // Current Active
+                        iconContainer.classList.add('bg-primary', 'border-primary', 'text-white', 'ring-4', 'ring-primary/20');
+                        text.classList.add('text-primary', 'font-bold');
+                    } else {
+                        // Completed (Past)
+                        iconContainer.classList.add('bg-primary', 'border-primary', 'text-white');
+                        text.classList.add('text-slate-900', 'dark:text-white');
+                    }
+                } else {
+                    // Future
+                    iconContainer.classList.add('bg-white', 'dark:bg-slate-800', 'border-slate-300', 'dark:border-slate-600', 'text-slate-400');
+                    text.classList.add('text-slate-400');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
